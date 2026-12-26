@@ -252,6 +252,17 @@ class TestGrocy(TestCase):
         self.assertIsNone(self.grocy.stock.consume(1, 1.3))
 
     @responses.activate
+    def test_consume_product_returns_response(self):
+        payload = [{"id": 90, "product_id": 1, "transaction_id": "695ee580b419c"}]
+        responses.add(
+            responses.POST,
+            f"{self.base_url}/stock/products/1/consume",
+            json=payload,
+            status=200,
+        )
+        self.assertEqual(self.grocy.stock.consume(1, 1.3), payload)
+
+    @responses.activate
     def test_consume_product_error(self):
         responses.add(
             responses.POST, f"{self.base_url}/stock/products/1/consume", status=400

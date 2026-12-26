@@ -707,7 +707,7 @@ class GrocyApiClient:
             "allow_subproduct_substitution": allow_subproduct_substitution,
         }
 
-        self._do_post_request(f"stock/products/{product_id}/consume", data)
+        return self._do_post_request(f"stock/products/{product_id}/consume", data)
 
     def open_product(
         self,
@@ -721,7 +721,7 @@ class GrocyApiClient:
             "allow_subproduct_substitution": allow_subproduct_substitution,
         }
 
-        self._do_post_request(f"stock/products/{product_id}/open", data)
+        return self._do_post_request(f"stock/products/{product_id}/open", data)
 
     def inventory_product(
         self,
