@@ -74,7 +74,9 @@ class TestStock:
 
     @pytest.mark.vcr
     def test_open_product_valid(self, grocy):
-        grocy.stock.open(13, 1)
+        result = grocy.stock.open(13, 1)
+
+        assert result[0]["transaction_id"] == "695ee5842d24b"
 
     @pytest.mark.vcr
     def test_open_product_error(self, grocy):
